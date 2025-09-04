@@ -10,19 +10,16 @@ import {
   Snackbar
 } from 'react-native-paper';
 import DatePicker from 'react-native-date-picker';
-import DatabaseService from '../services/DatabaseService';
+import DatabaseService, { ScheduleData } from '../services/DatabaseService';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RouteProp } from '@react-navigation/native';
+import { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
+import { RootTabParamList } from '../navigation/navigationTypes';
 
-// Replace with your actual navigation types
-type RootStackParamList = {
-  Home: undefined;
-  Schedule: undefined;
-};
 
 type Props = {
-  navigation: NativeStackNavigationProp<RootStackParamList, 'Schedule'>;
-  route: RouteProp<RootStackParamList, 'Schedule'>;
+  navigation: NativeStackNavigationProp<RootTabParamList, 'Schedule'>;
+  route: RouteProp<RootTabParamList, 'Schedule'>;
 };
 
 const PLATFORMS = [
@@ -68,15 +65,24 @@ const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
         return;
       }
 
-      const scheduleData = {
-        platforms: JSON.stringify(selectedPlatforms),
+      const scheduleData: ScheduleData = {
+        platforms: selectedPlatforms,
         recipient,
         message,
         schedule_type: scheduleType,
-        days: JSON.stringify(selectedDays),
+        days: selectedDays,
         time: time.toTimeString().slice(0, 5),
         status: 'pending'
       };
+      // const scheduleData = {
+      //   platforms: selectedPlatforms,            // Array<string>, not stringified
+      //   recipient,
+      //   message,
+      //   schedule_type: scheduleType as ScheduleData['schedule_type'],
+      //   days: selectedDays,                      // Optional array<string>, not stringified
+      //   time: time.toTimeString().slice(0, 5),
+      //   status: 'pending'
+      // };
 
       await DatabaseService.createSchedule(scheduleData);
       setSnackbarVisible(true);

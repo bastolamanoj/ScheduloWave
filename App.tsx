@@ -1,4 +1,3 @@
-// App.tsx - Main application entry point
 import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
@@ -9,13 +8,14 @@ import HomeScreen from './src/screens/HomeScreen';
 import ScheduleScreen from './src/screens/ScheduleScreen';
 // import HistoryScreen from './src/screens/HistoryScreen';
 // import SettingsScreen from './src/screens/SettingsScreen';
+import { RootTabParamList } from './src/navigation/navigationTypes';
 
-type RootTabParamList = {
-  Home: undefined;
-  Schedule: undefined;
-  History: undefined;
-  Settings: undefined;
-};
+// type RootTabParamList = {
+//   Home: undefined;
+//   Schedule: undefined;
+//   History: undefined;
+//   Settings: undefined;
+// };
 
 const Tab = createBottomTabNavigator<RootTabParamList>();
 
